@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free JSON Formatter & Validator — Format, Validate & Minify JSON Online</title>
+    <meta name="description" content="Free JSON formatter and validator online. Format, beautify, validate, and minify JSON instantly. No signup required. Developer tool by Lyons AI.">
+    <meta name="keywords" content="json formatter, json validator, json beautifier, json minifier, format json online, validate json, pretty print json">
+    <meta name="author" content="Lyons AI">
+    <link rel="canonical" href="https://zacharylyonstx.github.io/json-formatter/">
+    <meta property="og:title" content="Free JSON Formatter & Validator">
+    <meta property="og:description" content="Format, validate, beautify, and minify JSON online. Free developer tool.">
+    <meta property="og:type" content="website">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON Formatter & Validator","url":"https://zacharylyonstx.github.io/json-formatter/","description":"Free online JSON formatter, validator, beautifier, and minifier.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Lyons AI","url":"https://zacharylyonstx.github.io/lyons-ai/"}}</script>
+    <style>
+        *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+        :root{--bg:#1a1a2e;--surface:#16213e;--accent:#0f3460;--primary:#e94560;--text:#eee;--muted:#999;--border:#2a2a4a;--success:#4ade80;--error:#f87171}
+        body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+        .container{max-width:1200px;margin:0 auto;padding:1rem}
+        header{text-align:center;padding:2rem 1rem 1rem}header h1{font-size:1.8rem;margin-bottom:.5rem}header h1 span{color:var(--primary)}header p{color:var(--muted);font-size:.95rem}
+        .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin:1rem 0}
+        .btn{padding:.6rem 1.2rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;font-size:.85rem;transition:all .2s}.btn:hover{background:var(--accent);border-color:var(--primary)}
+        .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}.btn-primary:hover{opacity:.9}
+        .editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}@media(max-width:768px){.editor-grid{grid-template-columns:1fr}}
+        .editor-panel{display:flex;flex-direction:column}.editor-label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem;display:flex;justify-content:space-between}
+        textarea{width:100%;min-height:400px;background:var(--surface);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'SF Mono','Fira Code',monospace;font-size:.85rem;padding:1rem;resize:vertical;line-height:1.5;tab-size:2}textarea:focus{outline:none;border-color:var(--primary)}
+        .status{text-align:center;padding:.5rem;font-size:.85rem;border-radius:6px;margin:.5rem 0}.status.valid{color:var(--success);background:rgba(74,222,128,.1)}.status.invalid{color:var(--error);background:rgba(248,113,113,.1)}
+        .stats{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0;color:var(--muted);font-size:.8rem}.stats span{background:var(--surface);padding:.3rem .8rem;border-radius:4px}
+        footer{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);margin-top:2rem}footer a{color:var(--primary);text-decoration:none}footer a:hover{text-decoration:underline}.tip{margin-top:.5rem;font-size:.8rem}
+        .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:2rem 0}.feature{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.2rem}.feature h3{font-size:.95rem;margin-bottom:.4rem}.feature p{font-size:.8rem;color:var(--muted);line-height:1.4}
+    </style>
+</head>
+<body>
+<div class="container">
+    <header><h1><span>{}</span> JSON Formatter <span>& Validator</span></h1><p>Paste your JSON → format, validate, minify, or copy. 100% client-side.</p></header>
+    <div class="toolbar">
+        <button class="btn btn-primary" onclick="formatJSON()">✨ Format</button>
+        <button class="btn" onclick="minifyJSON()">📦 Minify</button>
+        <button class="btn" onclick="validateJSON()">✅ Validate</button>
+        <button class="btn" onclick="copyOutput()">📋 Copy</button>
+        <button class="btn" onclick="clearAll()">🗑️ Clear</button>
+        <button class="btn" onclick="loadSample()">📄 Sample</button>
+    </div>
+    <div id="status" class="status" style="display:none"></div>
+    <div class="editor-grid">
+        <div class="editor-panel"><div class="editor-label"><span>Input</span><span id="inputStats"></span></div><textarea id="input" placeholder='Paste JSON here...' spellcheck="false" oninput="onInput()"></textarea></div>
+        <div class="editor-panel"><div class="editor-label"><span>Output</span><span id="outputStats"></span></div><textarea id="output" placeholder="Formatted output..." readonly spellcheck="false"></textarea></div>
+    </div>
+    <div class="stats" id="jsonStats" style="display:none"><span id="statKeys">Keys: 0</span><span id="statDepth">Depth: 0</span><span id="statSize">Size: 0 B</span><span id="statType">Type: —</span></div>
+    <div class="features">
+        <div class="feature"><h3>⚡ Instant</h3><p>Paste messy JSON, get it beautifully formatted in milliseconds.</p></div>
+        <div class="feature"><h3>✅ Validates</h3><p>Real-time validation with exact error messages.</p></div>
+        <div class="feature"><h3>📦 Minifies</h3><p>Compress JSON by removing whitespace. See bytes saved.</p></div>
+        <div class="feature"><h3>🔒 Private</h3><p>Everything in your browser. Nothing sent anywhere.</p></div>
+    </div>
+    <footer>
+        <p>Built by <a href="https://zacharylyonstx.github.io/lyons-ai/" target="_blank">Lyons AI</a> — Custom AI tools for businesses</p>
+        <p class="tip">If this saved you time: <a href="https://venmo.com/Zachary-Lyons-52" target="_blank">venmo.com/Zachary-Lyons-52</a> ☕</p>
+    </footer>
+</div>
+<script>
+const inp=document.getElementById('input'),out=document.getElementById('output'),statusEl=document.getElementById('status');
+function showStatus(m,v){statusEl.textContent=m;statusEl.className='status '+(v?'valid':'invalid');statusEl.style.display='block'}
+function hideStatus(){statusEl.style.display='none'}
+function countKeys(o){if(typeof o!=='object'||o===null)return 0;let c=Array.isArray(o)?o.length:Object.keys(o).length;for(const v of Object.values(o))if(typeof v==='object'&&v!==null)c+=countKeys(v);return c}
+function getDepth(o,d=0){if(typeof o!=='object'||o===null)return d;let m=d;for(const v of Object.values(o))m=Math.max(m,getDepth(v,d+1));return m}
+function fmtB(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB'}
+function updateStats(j){const s=document.getElementById('jsonStats');if(!j){s.style.display='none';return}s.style.display='flex';document.getElementById('statKeys').textContent='Keys: '+countKeys(j);document.getElementById('statDepth').textContent='Depth: '+getDepth(j);document.getElementById('statSize').textContent='Size: '+fmtB(JSON.stringify(j).length);document.getElementById('statType').textContent='Type: '+(Array.isArray(j)?'Array['+j.length+']':typeof j==='object'?'Object':typeof j)}
+function onInput(){const v=inp.value.trim();document.getElementById('inputStats').textContent=v.length+' chars';if(!v){hideStatus();updateStats(null);return}try{updateStats(JSON.parse(v));showStatus('✅ Valid JSON',true)}catch(e){showStatus('❌ '+e.message,false);updateStats(null)}}
+function formatJSON(){const v=inp.value.trim();if(!v)return;try{const p=JSON.parse(v),f=JSON.stringify(p,null,2);out.value=f;document.getElementById('outputStats').textContent=f.length+' chars';showStatus('✅ Formatted',true);updateStats(p)}catch(e){showStatus('❌ '+e.message,false);out.value=''}}
+function minifyJSON(){const v=inp.value.trim();if(!v)return;try{const p=JSON.parse(v),m=JSON.stringify(p);out.value=m;showStatus('✅ Minified! Saved '+fmtB(Math.max(0,v.length-m.length)),true)}catch(e){showStatus('❌ '+e.message,false)}}
+function validateJSON(){const v=inp.value.trim();if(!v){showStatus('⚠️ Paste JSON first',false);return}try{const p=JSON.parse(v);showStatus('✅ Valid — '+countKeys(p)+' keys, depth '+getDepth(p)+', '+fmtB(v.length),true);updateStats(p)}catch(e){showStatus('❌ '+e.message,false)}}
+function copyOutput(){const t=out.value||inp.value;if(!t)return;navigator.clipboard.writeText(t).then(()=>showStatus('📋 Copied!',true)).catch(()=>{out.select();document.execCommand('copy');showStatus('📋 Copied!',true)})}
+function clearAll(){inp.value='';out.value='';hideStatus();updateStats(null);document.getElementById('inputStats').textContent='';document.getElementById('outputStats').textContent=''}
+function loadSample(){inp.value=JSON.stringify({"company":"Acme Corp","employees":[{"name":"Alice","role":"Engineer","skills":["Python","React"]},{"name":"Bob","role":"Designer","skills":["Figma","CSS"]}],"founded":2020,"active":true,"address":{"city":"Austin","state":"TX"}});formatJSON()}
+</script>
+</body>
+</html>
